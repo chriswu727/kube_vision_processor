@@ -1,3 +1,4 @@
+import os
 import torch
 from minio import Minio
 import io
@@ -16,10 +17,10 @@ class ModelManager:
             print(f"CUDA memory allocated: {torch.cuda.memory_allocated(0)/(1024**2):.2f} MB")
         
         self.minio_client = Minio(
-            "minio:9000",
-            access_key="minioadmin",
-            secret_key="minioadmin",
-            secure=False
+            os.environ.get("MINIO_ENDPOINT", "minio:9000"),
+            access_key=os.environ["MINIO_ACCESS_KEY"],
+            secret_key=os.environ["MINIO_SECRET_KEY"],
+            secure=os.environ.get("MINIO_SECURE", "false").lower() == "true"
         )
         self.face_model = None
         self.object_model = None

@@ -2,6 +2,22 @@
 
 A Kubernetes-based microservices application for image processing with GPU acceleration. The system is designed to handle image uploads, classify them as face or object images, and process them using different AI models dynamically.
 
+## MinIO configuration
+
+This is an example deployment. Configure credentials before starting the model-preparation job,
+API or workers; no MinIO username or password is supplied by the application.
+
+Set `MINIO_ACCESS_KEY` and `MINIO_SECRET_KEY` in your local environment. For the Kubernetes
+manifests, provide a Secret named `minio-credentials` in the same namespace with keys
+`access-key` and `secret-key`. The MinIO server, model-preparation job, API and workers all
+reference that Secret. Keep the values outside Git and use your deployment's secret-management
+workflow.
+
+`MINIO_ENDPOINT` defaults to `minio:9000` and `MINIO_SECURE` defaults to `false` for the local
+example network. For a TLS endpoint, set `MINIO_SECURE=true` and the appropriate host and port.
+Do not expose the example storage service publicly. Review the other service credentials and
+network settings before using these manifests outside a disposable environment.
+
 ## System Overview
 
 This application demonstrates a modern microservices architecture where:

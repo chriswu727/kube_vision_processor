@@ -20,6 +20,16 @@ spec:
         - containerPort: 8000
         # Removed GPU resources - will use CPU
         env:
+        - name: MINIO_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: minio-credentials
+              key: access-key
+        - name: MINIO_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: minio-credentials
+              key: secret-key
         - name: NVIDIA_VISIBLE_DEVICES
           value: "all"
 ---

@@ -9,6 +9,17 @@ spec:
       - name: model-prep
         image: model-prep:latest
         imagePullPolicy: Never
+        env:
+        - name: MINIO_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: minio-credentials
+              key: access-key
+        - name: MINIO_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: minio-credentials
+              key: secret-key
         resources:
           limits:
             memory: "8Gi"

@@ -1,3 +1,4 @@
+import os
 import torch
 from facenet_pytorch import InceptionResnetV1
 import torchvision.models as models
@@ -93,10 +94,10 @@ def train_cifar10_model():
 def prepare_and_upload_models():
     # Initialize MinIO client
     minio_client = Minio(
-        "minio:9000",
-        access_key="minioadmin",
-        secret_key="minioadmin",
-        secure=False
+        os.environ.get("MINIO_ENDPOINT", "minio:9000"),
+        access_key=os.environ["MINIO_ACCESS_KEY"],
+        secret_key=os.environ["MINIO_SECRET_KEY"],
+        secure=os.environ.get("MINIO_SECURE", "false").lower() == "true"
     )
 
     # Create buckets if they don't exist
